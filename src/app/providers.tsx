@@ -39,6 +39,7 @@ const AuthContext = createContext<AuthContextType>({
 export const useAuth = () => useContext(AuthContext);
 
 export function Providers({ children }: { children: ReactNode }) {
+  const isMock = process.env.NEXT_PUBLIC_MOCK_AUTH === "true";
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -51,6 +52,7 @@ export function Providers({ children }: { children: ReactNode }) {
   }, []);
 
   const fetchProfile = useCallback(async (userId: string, userMeta?: { role?: string; username?: string }) => {
+    if (isMock) return;
     const supabase = getSupabase();
     const { data, error } = await supabase
       .from("profiles")
@@ -75,9 +77,25 @@ export function Providers({ children }: { children: ReactNode }) {
       setProfile(newProfile);
       await supabase.from("profiles").insert(newProfile).maybeSingle();
     }
-  }, [getSupabase]);
+  }, [getSupabase, isMock]);
 
   useEffect(() => {
+    if (isMock) {
+      const mockUser = {
+        id: "mock-admin-id",
+        email: "admin@test.com",
+        aud: "authenticated",
+        role: "",
+        created_at: new Date().toISOString(),
+        app_metadata: {},
+        user_metadata: { username: "مدير النظام", role: "admin" },
+      } as unknown as User;
+      setUser(mockUser);
+      setProfile({ id: mockUser.id, username: "مدير النظام", role: "admin" });
+      setIsAuthLoading(false);
+      return;
+    }
+
     getSupabase().auth.getUser().then(({ data: { user } }) => {
       if (user) {
         setUser(user);
@@ -97,42 +115,46 @@ export function Providers({ children }: { children: ReactNode }) {
     });
 
     return () => subscription.unsubscribe();
-  }, [getSupabase, fetchProfile]);
+  }, [getSupabase, fetchProfile, isMock]);
 
   const login = useCallback(async (email: string, password: string) => {
+    if (isMock) return null;
     const { error } = await getSupabase().auth.signInWithPassword({ email, password });
     return error?.message ?? null;
-  }, [getSupabase]);
+  }, [getSupabase, isMock]);
 
   const loginWithGoogle = useCallback(async () => {
+    if (isMock) return;
     await getSupabase().auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/auth/callback` },
     });
-  }, [getSupabase]);
+  }, [getSupabase, isMock]);
 
   const register = useCallback(async (email: string, password: string, username?: string) => {
+    if (isMock) return null;
     const { error } = await getSupabase().auth.signUp({
       email,
       password,
       options: username ? { data: { username } } : undefined,
     });
     return error?.message ?? null;
-  }, [getSupabase]);
+  }, [getSupabase, isMock]);
 
   const logout = useCallback(async () => {
-    await getSupabase().auth.signOut();
+    if (!isMock) await getSupabase().auth.signOut();
     setUser(null);
     setProfile(null);
-  }, [getSupabase]);
+  }, [getSupabase, isMock]);
 
   const refreshProfile = useCallback(async () => {
-    if (user) fetchProfile(user.id, { role: user.user_metadata?.role, username: user.user_metadata?.username });
-  }, [user, fetchProfile]);
+    if (isMock || !user) return;
+    fetchProfile(user.id, { role: user.user_metadata?.role, username: user.user_metadata?.username });
+  }, [user, fetchProfile, isMock]);
 
   const isAdmin = profile?.role === "admin";
 
-  console.log("[Auth] user:", user?.email, "| profile:", profile, "| isAdmin:", isAdmin);
+  console.log("[Auth] user:", user?.email, "| profile:", profile, "| isAdmin:", isAdmin, "| mock:", isMock);
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>

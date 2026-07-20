@@ -6,8 +6,8 @@ interface GradientButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export default function GradientButton({ children, className = "", ...props }: GradientButtonProps) {
   return (
-    <button className={`btn-gradient ${className}`} {...props}>
-      <span>{children}</span>
+    <button className={`btn-primary ${className}`} {...props}>
+      {children}
     </button>
   );
 }

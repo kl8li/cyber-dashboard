@@ -171,26 +171,24 @@ export default function ManawibatPage() {
   const usedNamesExcept = (shiftId: string) =>
     Object.values(currentShifts).flatMap((emps) => emps?.map((e) => e.name) ?? []).filter((n) => n && !(currentShifts[shiftId] ?? []).some((e) => e.name === n));
 
-
   return (
     <div className="space-y-6">
-      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+      <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
-            <FiSunrise className="text-white text-lg" />
+          <div className="w-10 h-10 rounded-xl bg-[#8E0E00]/10 flex items-center justify-center">
+            <FiSunrise className="text-[#8E0E00] text-lg" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">جدول المناوبات</h1>
-            <p className="text-sm text-gray-400">إدارة المناوبات اليومية - مركز إدارة الأزمات والطوارئ</p>
+            <h1 className="dashboard-title">جدول المناوبات</h1>
+            <p className="text-sm text-gray-500">إدارة المناوبات اليومية - مركز إدارة الأزمات والطوارئ</p>
           </div>
         </div>
       </motion.div>
 
-      {/* Timeline Navigation */}
       <div className="flex items-center gap-2">
         <button
           onClick={() => scrollByDays(-1)}
-          className="shrink-0 w-9 h-9 rounded-full glass flex items-center justify-center text-white hover:bg-white/20 transition-all"
+          className="shrink-0 w-9 h-9 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white transition-all"
         >
           <FiChevronRight className="text-lg" />
         </button>
@@ -216,11 +214,11 @@ export default function ManawibatPage() {
                 onClick={() => setSelectedDate(d)}
                 className={`shrink-0 px-4 py-2.5 rounded-xl text-right transition-all duration-200 ${
                   isActive
-                    ? "bg-gradient-to-l from-cyan-500/20 to-blue-500/20 border border-cyan-400/40 shadow-[0_0_15px_rgba(34,211,238,0.15)]"
-                    : "glass border border-white/10 hover:border-white/30"
+                    ? "bg-white/[0.06] border border-white/[0.14]"
+                    : "glass border border-white/[0.06] hover:border-white/[0.12]"
                 }`}
               >
-                <div className={`text-xs font-bold ${isActive ? "text-cyan-300" : isToday ? "text-saudi-green-light" : "text-gray-400"}`}>
+                <div className={`text-xs font-bold ${isActive ? "text-white" : isToday ? "text-status-success" : "text-gray-500"}`}>
                   {dayNames[d.getDay()]}
                 </div>
                 <div className={`text-sm font-bold ${isActive ? "text-white" : "text-white/80"}`}>
@@ -233,96 +231,85 @@ export default function ManawibatPage() {
 
         <button
           onClick={() => scrollByDays(1)}
-          className="shrink-0 w-9 h-9 rounded-full glass flex items-center justify-center text-white hover:bg-white/20 transition-all"
+          className="shrink-0 w-9 h-9 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white transition-all"
         >
           <FiChevronLeft className="text-lg" />
         </button>
       </div>
 
-      {/* Selected Day Label */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center">
-        <span className="inline-flex items-center gap-2 glass rounded-full px-5 py-2 text-sm text-cyan-300 font-bold">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse-glow" />
+        <span className="inline-flex items-center gap-2 glass rounded-full px-5 py-2 text-sm text-white font-bold">
+          <span className="w-1.5 h-1.5 rounded-full bg-status-info animate-pulse-glow" />
           {formatDate(selectedDate)}
         </span>
       </motion.div>
 
-      {/* Shift Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {shiftConfig.map((shift, index) => {
           const Icon = shift.icon;
           const employees = currentShifts[shift.id] || [];
-          const period = shift.id as "morning" | "evening" | "night";
           return (
-            <TimeCard key={shift.id} period={period} fixed className="w-full">
+            <TimeCard key={shift.id} period={shift.id as "morning" | "evening" | "night"} fixed className="w-full">
               <div className="flex flex-col h-full">
-                {/* Header */}
-                <div className="p-5 relative">
+                <div className="p-5">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-white/30 flex items-center justify-center backdrop-blur-sm">
-                        <Icon className="text-white text-3xl" />
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-white/[0.08] flex items-center justify-center">
+                        <Icon className="text-white text-2xl" />
                       </div>
                       <div>
-                        <h3 className="text-white font-bold text-lg drop-shadow-lg">{shift.name}</h3>
-                        <p className="text-white/80 text-sm drop-shadow">{shift.time}</p>
+                        <h3 className="text-white font-bold text-lg">{shift.name}</h3>
+                        <p className="text-white/70 text-sm">{shift.time}</p>
                       </div>
                     </div>
                     <motion.button
                       whileHover={{ rotate: 90 }}
                       onClick={() => startEditing(shift.id)}
-                      className="w-8 h-8 rounded-lg bg-white/30 flex items-center justify-center text-white hover:bg-white/40 transition-all backdrop-blur-sm"
+                      className="w-8 h-8 rounded-lg bg-white/[0.1] flex items-center justify-center text-white hover:bg-white/[0.15] transition-all"
                     >
                       <FiChevronLeft className="text-sm rotate-180" />
                     </motion.button>
                   </div>
                 </div>
 
-                {/* Employees */}
                 <div className="flex-1 p-4 space-y-3">
                   {editingShift === shift.id ? (
                     <div className="space-y-3">
                       <div>
-                        <label className="text-xs text-gray-200 mb-1 block drop-shadow">ضابط اتصال</label>
+                        <label className="form-label text-gray-300">ضابط اتصال</label>
                         <select
                           value={editOfficer}
                           onChange={(e) => setEditOfficer(e.target.value)}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 focus:border-cyan-500 outline-none"
+                          className="form-input"
                         >
-                          <option value="لا يوجد" className="bg-white text-gray-500">لا يوجد</option>
+                          <option value="لا يوجد">لا يوجد</option>
                           {allEmployees
                             .filter((e) => e.role === "ضابط اتصال" && (!usedNamesExcept(shift.id).includes(e.name) || e.name === editOfficer))
                             .map((e) => (
-                              <option key={e.name} value={e.name} className="bg-white text-gray-900">{e.name}</option>
+                              <option key={e.name} value={e.name}>{e.name}</option>
                             ))}
                         </select>
                       </div>
                       <div>
-                        <label className="text-xs text-gray-200 mb-1 block drop-shadow">مشرف ضابط اتصال</label>
+                        <label className="form-label text-gray-300">مشرف ضابط اتصال</label>
                         <select
                           value={editSupervisor}
                           onChange={(e) => setEditSupervisor(e.target.value)}
-                          className="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-sm text-gray-900 focus:border-cyan-500 outline-none"
+                          className="form-input"
                         >
-                          <option value="لا يوجد" className="bg-white text-gray-500">لا يوجد</option>
+                          <option value="لا يوجد">لا يوجد</option>
                           {allEmployees
                             .filter((e) => e.role === "مشرف ضابط اتصال" && (!usedNamesExcept(shift.id).includes(e.name) || e.name === editSupervisor))
                             .map((e) => (
-                              <option key={e.name} value={e.name} className="bg-white text-gray-900">{e.name}</option>
+                              <option key={e.name} value={e.name}>{e.name}</option>
                             ))}
                         </select>
                       </div>
                       <div className="flex gap-2 pt-1">
-                        <button
-                          onClick={() => saveEditing(shift.id)}
-                          className="flex-1 bg-white/30 text-white text-xs py-2 rounded-lg border border-white/30 hover:bg-white/40 transition-all backdrop-blur-sm"
-                        >
+                        <button onClick={() => saveEditing(shift.id)} className="btn-primary flex-1 text-xs">
                           حفظ
                         </button>
-                        <button
-                          onClick={() => setEditingShift(null)}
-                          className="flex-1 bg-white/20 text-white/80 text-xs py-2 rounded-lg border border-white/20 hover:bg-white/30 transition-all backdrop-blur-sm"
-                        >
+                        <button onClick={() => setEditingShift(null)} className="btn-secondary flex-1 text-xs">
                           إلغاء
                         </button>
                       </div>
@@ -331,24 +318,24 @@ export default function ManawibatPage() {
                     employees.map((emp, i) => (
                       <motion.div
                         key={emp.name}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 0, x: -12 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.2 + i * 0.1 }}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white/20 hover:bg-white/30 transition-all backdrop-blur-sm"
+                        transition={{ delay: index * 0.15 + i * 0.08 }}
+                        className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] transition-all"
                       >
-                        <div className="w-11 h-11 rounded-full bg-white/30 flex items-center justify-center text-white font-bold text-sm backdrop-blur-sm">
+                        <div className="w-10 h-10 rounded-full bg-white/[0.1] flex items-center justify-center text-white font-bold text-sm">
                           {emp.name[0]}
                         </div>
                         <div className="flex-1">
-                          <p className="text-sm font-bold text-white drop-shadow">{emp.name}</p>
-                          <p className="text-xs text-gray-900 drop-shadow">{emp.role}</p>
+                          <p className="text-sm font-bold text-white">{emp.name}</p>
+                          <p className="text-xs text-gray-400">{emp.role}</p>
                         </div>
-                        <FiCheckCircle className="text-white/90 text-lg drop-shadow" />
+                        <FiCheckCircle className="text-gray-500 text-lg" />
                       </motion.div>
                     ))
                   ) : (
                     <div className="text-center py-6">
-                      <p className="text-sm text-white/50">لا يوجد موظفين</p>
+                      <p className="text-sm text-gray-600">لا يوجد موظفين</p>
                     </div>
                   )}
                 </div>
@@ -358,47 +345,46 @@ export default function ManawibatPage() {
         })}
       </div>
 
-      {/* Shift Times Table */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-        className="glass rounded-2xl overflow-hidden"
+        transition={{ delay: 0.3 }}
+        className="glass overflow-hidden"
       >
-        <div className="p-5 border-b border-white/5">
-          <h3 className="text-lg font-bold text-white">تفاصيل أوقات الشفتات</h3>
+        <div className="p-5 border-b border-white/[0.06]">
+          <h3 className="card-title">تفاصيل أوقات الشفتات</h3>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-right">
+        <div className="table-container">
+          <table>
             <thead>
-              <tr className="border-b border-white/5">
-                <th className="px-6 py-4 text-sm font-bold text-gray-300">الشفت</th>
-                <th className="px-6 py-4 text-sm font-bold text-gray-300">وقت البداية</th>
-                <th className="px-6 py-4 text-sm font-bold text-gray-300">وقت النهاية</th>
-                <th className="px-6 py-4 text-sm font-bold text-gray-300">المدة</th>
+              <tr>
+                <th>الشفت</th>
+                <th>وقت البداية</th>
+                <th>وقت النهاية</th>
+                <th>المدة</th>
               </tr>
             </thead>
             <tbody>
               {[
-                { name: "الشفت الصباحي", icon: FiSunrise, start: "8:00 صباحاً", end: "4:00 مساءً", duration: "8 ساعات", gradient: "from-amber-400 to-orange-500" },
-                { name: "الشفت المسائي", icon: FiSunset, start: "4:00 مساءً", end: "12:00 منتصف الليل", duration: "8 ساعات", gradient: "from-rose-400 to-purple-500" },
-                { name: "الشفت الليلي", icon: FiMoon, start: "12:00 منتصف الليل", end: "8:00 صباحاً", duration: "8 ساعات", gradient: "from-indigo-400 to-blue-600" },
-              ].map((row, i) => {
+                { name: "الشفت الصباحي", icon: FiSunrise, start: "8:00 صباحاً", end: "4:00 مساءً", duration: "8 ساعات" },
+                { name: "الشفت المسائي", icon: FiSunset, start: "4:00 مساءً", end: "12:00 منتصف الليل", duration: "8 ساعات" },
+                { name: "الشفت الليلي", icon: FiMoon, start: "12:00 منتصف الليل", end: "8:00 صباحاً", duration: "8 ساعات" },
+              ].map((row) => {
                 const Icon = row.icon;
                 return (
-                  <tr key={row.name} className="border-b border-white/5 last:border-0 hover:bg-white/5 transition-all">
-                    <td className="px-6 py-4">
+                  <tr key={row.name}>
+                    <td>
                       <div className="flex items-center gap-3">
-                        <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${row.gradient} flex items-center justify-center`}>
-                          <Icon className="text-white text-sm" />
+                        <div className="w-9 h-9 rounded-xl bg-white/[0.06] flex items-center justify-center">
+                          <Icon className="text-gray-400 text-sm" />
                         </div>
-                        <span className="text-sm font-medium text-white">{row.name}</span>
+                        <span className="table-text">{row.name}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-400">{row.start}</td>
-                    <td className="px-6 py-4 text-sm text-gray-400">{row.end}</td>
-                    <td className="px-6 py-4">
-                      <span className="text-xs bg-cyan-400/10 text-cyan-400 px-3 py-1 rounded-full">{row.duration}</span>
+                    <td className="text-sm text-gray-500">{row.start}</td>
+                    <td className="text-sm text-gray-500">{row.end}</td>
+                    <td>
+                      <span className="badge badge-info">{row.duration}</span>
                     </td>
                   </tr>
                 );
@@ -411,10 +397,10 @@ export default function ManawibatPage() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-        className="glass rounded-2xl p-6 text-center"
+        transition={{ delay: 0.4 }}
+        className="glass p-6 text-center"
       >
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-gray-500">
           يمكن تعديل المناوبات بالضغط على أيقونة التعديل لكل شفت
         </p>
       </motion.div>

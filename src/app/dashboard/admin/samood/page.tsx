@@ -62,14 +62,14 @@ export default function AdminSamoodPage() {
   return (
     <AdminGuard>
       <div className="space-y-6">
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+        <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}>
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 flex items-center justify-center">
-              <FiShield className="text-white text-lg" />
+            <div className="w-10 h-10 rounded-xl bg-status-success/10 flex items-center justify-center">
+              <FiShield className="text-status-success text-lg" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-white">إدارة بيانات صمود</h1>
-              <p className="text-sm text-gray-400">تعديل مؤشرات الصمود الشهرية</p>
+              <h1 className="dashboard-title">إدارة بيانات صمود</h1>
+              <p className="text-sm text-gray-500">تعديل مؤشرات الصمود الشهرية</p>
             </div>
           </div>
         </motion.div>
@@ -78,42 +78,42 @@ export default function AdminSamoodPage() {
           {Object.entries(monthNames).map(([key, label]) => {
             const metric = metrics.find((m) => m.month_key === key);
             return (
-              <motion.div key={key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-2xl p-5">
+              <motion.div key={key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass p-5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-violet-400/10 flex items-center justify-center">
-                      <FiShield className="text-violet-400" />
+                    <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center text-gray-400">
+                      <FiShield />
                     </div>
                     <div>
                       <h3 className="text-white font-bold">{label}</h3>
                       {metric ? (
-                        <p className="text-xs text-gray-400">الإنجاز: <span className="text-cyan-400">{metric.overall_percent}%</span> | المستهدف: <span className="text-emerald-400">{metric.target_percent}%</span></p>
+                        <p className="text-xs text-gray-500">الإنجاز: <span className="text-status-success">{metric.overall_percent}%</span> | المستهدف: <span className="text-status-info">{metric.target_percent}%</span></p>
                       ) : (
-                        <p className="text-xs text-gray-500">لا توجد بيانات</p>
+                        <p className="text-xs text-gray-600">لا توجد بيانات</p>
                       )}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     {metric ? (
-                      <button onClick={() => { setEditKey(metric.id); setOverall(String(metric.overall_percent)); setTarget(String(metric.target_percent)); }} className="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center text-gray-400 hover:text-white"><FiEdit2 /></button>
+                      <button onClick={() => { setEditKey(metric.id); setOverall(String(metric.overall_percent)); setTarget(String(metric.target_percent)); }} className="btn-icon"><FiEdit2 /></button>
                     ) : (
-                      <button onClick={() => handleAdd(key)} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-500 text-white text-xs"><FiPlus /> إضافة</button>
+                      <button onClick={() => handleAdd(key)} className="btn-primary text-xs"><FiPlus /> إضافة</button>
                     )}
                   </div>
                 </div>
                 {editKey === metric?.id && (
-                  <div className="mt-4 pt-4 border-t border-white/5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="mt-4 pt-4 border-t border-white/[0.04] grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
-                      <label className="text-xs text-gray-400 mb-1 block">نسبة الإنجاز</label>
-                      <input type="number" value={overall} onChange={(e) => setOverall(e.target.value)} className="w-full bg-white/15 border border-white/20 rounded-xl px-4 py-2 text-white outline-none" />
+                      <label className="form-label">نسبة الإنجاز</label>
+                      <input type="number" value={overall} onChange={(e) => setOverall(e.target.value)} className="form-input" />
                     </div>
                     <div>
-                      <label className="text-xs text-gray-400 mb-1 block">المستهدف</label>
-                      <input type="number" value={target} onChange={(e) => setTarget(e.target.value)} className="w-full bg-white/15 border border-white/20 rounded-xl px-4 py-2 text-white outline-none" />
+                      <label className="form-label">المستهدف</label>
+                      <input type="number" value={target} onChange={(e) => setTarget(e.target.value)} className="form-input" />
                     </div>
                     <div className="flex items-end gap-2">
-                      <button onClick={() => handleSave(metric.id)} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 text-white text-xs"><FiSave /></button>
-                      <button onClick={() => setEditKey(null)} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/20 text-gray-300 text-xs"><FiX /></button>
+                      <button onClick={() => handleSave(metric.id)} className="btn-primary text-xs"><FiSave /></button>
+                      <button onClick={() => setEditKey(null)} className="btn-secondary text-xs"><FiX /></button>
                     </div>
                   </div>
                 )}

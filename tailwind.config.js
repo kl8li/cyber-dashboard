@@ -7,29 +7,24 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          900: "#0a1628",
-          800: "#0f1f3a",
-          700: "#152d4a",
-          600: "#1a3a5c",
+        cyber: {
+          bg: "#1F1C18",
+          surface: "rgba(255, 255, 255, 0.06)",
+          border: "rgba(255, 255, 255, 0.12)",
+          "border-hover": "rgba(255, 255, 255, 0.18)",
+          accent: "#8E0E00",
+          "accent-dark": "#1F1C18",
         },
-        royal: {
-          500: "#2563eb",
-          400: "#3b82f6",
-          300: "#60a5fa",
+        status: {
+          success: "#22C55E",
+          warning: "#F59E0B",
+          danger: "#EF4444",
+          info: "#3B82F6",
         },
-        cyan: {
-          400: "#22d3ee",
-          300: "#67e8f9",
-        },
-        "saudi-green": "#1b8a4b",
-        "saudi-green-light": "#22c55e",
-        gold: "#f59e0b",
-        glass: "rgba(255, 255, 255, 0.08)",
-        "glass-border": "rgba(255, 255, 255, 0.12)",
       },
       fontFamily: {
-        arabic: ["Tahoma", "Segoe UI", "sans-serif"],
+        arabic: ["Cairo", "Inter", "Tahoma", "Segoe UI", "sans-serif"],
+        mono: ["JetBrains Mono", "Fira Code", "monospace"],
       },
     },
   },

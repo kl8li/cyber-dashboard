@@ -6,6 +6,10 @@ export async function proxy(request: NextRequest) {
   const url = new URL(request.url);
   const path = url.pathname;
 
+  if (process.env.NEXT_PUBLIC_MOCK_AUTH === "true") {
+    return NextResponse.next();
+  }
+
   const isProtectedRoute = path.startsWith("/dashboard");
   const isAdminRoute = path.startsWith("/dashboard/admin");
 

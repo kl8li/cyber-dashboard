@@ -9,64 +9,58 @@ const activities = [
     time: "منذ 5 دقائق",
     user: "مدير النظام",
     icon: FiShield,
-    color: "bg-emerald-400/20 text-emerald-400",
+    color: "bg-status-success/10 text-status-success",
   },
   {
     action: "تسجيل بلاغ جديد - تجمع مياه",
     time: "منذ 15 دقيقة",
     user: "أحمد",
     icon: FiFileText,
-    color: "bg-cyan-400/20 text-cyan-400",
+    color: "bg-status-info/10 text-status-info",
   },
   {
     action: "تعديل جدول المناوبات",
     time: "منذ 30 دقيقة",
     user: "خالد",
     icon: FiCalendar,
-    color: "bg-amber-400/20 text-amber-400",
+    color: "bg-status-warning/10 text-status-warning",
   },
   {
     action: "رفع تقرير الفرضية",
     time: "منذ ساعة",
     user: "محمد",
     icon: FiGitCommit,
-    color: "bg-purple-400/20 text-purple-400",
+    color: "bg-[#8E0E00]/10 text-[#8E0E00]",
   },
 ];
 
 export default function ActivitiesTimeline() {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.6 }}
-      className="card-dots"
+      transition={{ delay: 0.5 }}
+      className="glass p-6"
     >
-      <div className="dots">
-        <span className="dot-blue" />
-        <span className="dot-purple" />
-        <span className="dot-pink" />
-      </div>
-      <div className="p-6 pt-0">
-      <h2 className="text-lg font-bold text-white mb-4">آخر النشاطات</h2>
+      <h2 className="section-title">آخر النشاطات</h2>
       <div className="space-y-1">
         {activities.map((activity, i) => {
           const Icon = activity.icon;
           return (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: -10 }}
+              initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.7 + i * 0.1 }}
-              className="flex items-center gap-4 py-3 border-b border-white/5 last:border-0"
+              transition={{ delay: 0.6 + i * 0.08 }}
+              className="flex items-center gap-3 py-3 border-b border-white/[0.04] last:border-0"
             >
-              <div className={`w-9 h-9 rounded-lg ${activity.color} flex items-center justify-center shrink-0`}>
-                <Icon className="text-sm" />
+              <div className={`w-8 h-8 rounded-lg ${activity.color} flex items-center justify-center shrink-0`}>
+                <Icon className="text-xs" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-gray-200 truncate">{activity.action}</p>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <FiUser className="text-[10px] text-gray-500" />
+                  <FiUser className="text-[10px] text-gray-600" />
                   <span className="text-[11px] text-gray-500">{activity.user}</span>
                 </div>
               </div>
@@ -74,7 +68,6 @@ export default function ActivitiesTimeline() {
             </motion.div>
           );
         })}
-      </div>
       </div>
     </motion.div>
   );

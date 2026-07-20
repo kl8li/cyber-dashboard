@@ -13,7 +13,6 @@ const categories = [
 ];
 
 const galleryItems = [
-  // --- التمارين (Exercises) ---
   { id: 1, src: "/images/gallery/IMG_4105.JPG", title: "تمرين ميداني", category: "exercises", size: "large" },
   { id: 2, src: "/images/gallery/IMG_4164.JPG", title: "تمرين ميداني", category: "exercises", size: "medium" },
   { id: 3, src: "/images/gallery/IMG_4177.JPG", title: "تمرين ميداني", category: "exercises", size: "small" },
@@ -27,13 +26,11 @@ const galleryItems = [
   { id: 11, src: "/images/gallery/عمليات فك الاحتجاز.JPG", title: "عمليات فك الاحتجاز", category: "exercises", size: "medium" },
   { id: 12, src: "/images/gallery/فك الاحتجاز.JPG", title: "فك الاحتجاز", category: "exercises", size: "small" },
   { id: 13, src: "/images/gallery/مرحلة التعافي.JPG", title: "مرحلة التعافي", category: "exercises", size: "wide" },
-  // --- المركز (Center) ---
   { id: 14, src: "/images/gallery/اجتماع فرص التحسين والتقييم.JPG", title: "اجتماع فرص التحسين والتقييم", category: "center", size: "medium" },
   { id: 15, src: "/images/gallery/اجتماع فرص التحسين.JPG", title: "اجتماع فرص التحسين", category: "center", size: "small" },
   { id: 16, src: "/images/gallery/صورة اجتماع تنفيذ الفرضية.png", title: "اجتماع تنفيذ الفرضية", category: "center", size: "large" },
   { id: 17, src: "/images/gallery/مكتبية.png", title: "مكتبية", category: "center", size: "small" },
   { id: 18, src: "/images/gallery/مكتبية2.png", title: "مكتبية", category: "center", size: "small" },
-  // --- البنية التحتية (Infrastructure) ---
   { id: 19, src: "/images/gallery/المعدات والكوادر.png", title: "المعدات والكوادر", category: "infrastructure", size: "large" },
   { id: 20, src: "/images/gallery/تنظيف شبكة مياه الامطار.png", title: "تنظيف شبكة مياه الأمطار", category: "infrastructure", size: "medium" },
   { id: 21, src: "/images/gallery/تنظيف قناة التصريف.png", title: "تنظيف قناة التصريف", category: "infrastructure", size: "small" },
@@ -43,7 +40,6 @@ const galleryItems = [
   { id: 25, src: "/images/gallery/سحب المياه.png", title: "سحب المياه", category: "infrastructure", size: "small" },
   { id: 26, src: "/images/gallery/شيول الرفع.png", title: "شيول الرفع", category: "infrastructure", size: "tall" },
   { id: 27, src: "/images/gallery/قلاب - شيول.png", title: "قلاب - شيول", category: "infrastructure", size: "medium" },
-  // --- الفعاليات (Events) ---
   { id: 28, src: "/images/gallery/الكوادر البشرية 1.JPG", title: "الكوادر البشرية", category: "events", size: "medium" },
   { id: 29, src: "/images/gallery/الكوادر البشرية.JPG", title: "الكوادر البشرية", category: "events", size: "small" },
   { id: 30, src: "/images/gallery/منطقة اسناد.JPG", title: "منطقة إسناد", category: "events", size: "wide" },
@@ -84,12 +80,12 @@ export default function GalleryPage() {
     <div className="space-y-6">
       <div>
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-green-500 flex items-center justify-center">
-            <FiImage className="text-white text-lg" />
+          <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center">
+            <FiImage className="text-gray-400 text-lg" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">معرض الصور</h1>
-            <p className="text-sm text-gray-400">صور المركز والتمارين والفعاليات - محافظة حفر الباطن</p>
+            <h1 className="dashboard-title">معرض الصور</h1>
+            <p className="text-sm text-gray-500">صور المركز والتمارين والفعاليات - محافظة حفر الباطن</p>
           </div>
         </div>
       </div>
@@ -101,8 +97,8 @@ export default function GalleryPage() {
             onClick={() => setActiveCategory(cat.id)}
             className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
               activeCategory === cat.id
-                ? "bg-gradient-to-r from-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/20"
-                : "glass text-gray-400 hover:text-white"
+                ? "bg-white/[0.08] text-white border border-white/[0.12]"
+                : "glass text-gray-500 hover:text-white border border-transparent"
             }`}
           >
             {cat.label}
@@ -122,7 +118,7 @@ export default function GalleryPage() {
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.3 }}
               onClick={() => openLightbox(index)}
-              className={`${size} glass rounded-2xl overflow-hidden group relative`}
+              className={`${size} glass overflow-hidden group relative rounded-2xl`}
             >
               <img
                 src={item.src}
@@ -147,47 +143,29 @@ export default function GalleryPage() {
             className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={closeLightbox}
           >
-            <button
-              onClick={closeLightbox}
-              className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20"
-            >
+            <button onClick={closeLightbox} className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/[0.06] flex items-center justify-center text-white hover:bg-white/[0.1]">
               <FiX />
             </button>
-
-            <button
-              onClick={(e) => { e.stopPropagation(); goPrev(); }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20"
-            >
+            <button onClick={(e) => { e.stopPropagation(); goPrev(); }} className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/[0.06] flex items-center justify-center text-white hover:bg-white/[0.1]">
               <FiChevronRight />
             </button>
-
-            <button
-              onClick={(e) => { e.stopPropagation(); goNext(); }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20"
-            >
+            <button onClick={(e) => { e.stopPropagation(); goNext(); }} className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/[0.06] flex items-center justify-center text-white hover:bg-white/[0.1]">
               <FiChevronLeft />
             </button>
-
             <motion.div
               key={lightboxIndex}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="max-w-5xl w-full max-h-[85vh] rounded-2xl overflow-hidden"
+              className="max-w-5xl w-full max-h-[85vh]"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="relative w-full h-full flex flex-col">
-                <img
-                  src={filtered[lightboxIndex].src}
-                  alt={filtered[lightboxIndex].title}
-                  className="w-full max-h-[75vh] object-contain rounded-2xl"
-                />
+                <img src={filtered[lightboxIndex].src} alt={filtered[lightboxIndex].title} className="w-full max-h-[75vh] object-contain rounded-2xl" />
                 <div className="text-center py-3">
                   <p className="text-lg font-bold text-white">{filtered[lightboxIndex].title}</p>
-                  <p className="text-sm text-gray-400 mt-1">
-                    {lightboxIndex + 1} / {filtered.length}
-                  </p>
+                  <p className="text-sm text-gray-500 mt-1">{lightboxIndex + 1} / {filtered.length}</p>
                 </div>
               </div>
             </motion.div>

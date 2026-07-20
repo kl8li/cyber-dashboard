@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,12 +16,14 @@ import {
   FiSettings,
   FiLogOut,
   FiUserCheck,
+  FiGrid,
 } from "react-icons/fi";
 
 const baseMenuItems = [
   { icon: FiHome, label: "الرئيسية", path: "/dashboard" },
   { icon: FiCalendar, label: "جدول المناوبات", path: "/dashboard/manawibat" },
   { icon: FiShield, label: "صمود", path: "/dashboard/samood" },
+  { icon: FiGrid, label: "متابعة البلديات", path: "/dashboard/municipalities" },
   { icon: FiMapPin, label: "البلاغات والخريطة", path: "/dashboard/balaghat" },
   { icon: FiImage, label: "المركز والفرضيات", path: "/dashboard/gallery" },
   { icon: FiSettings, label: "الإعدادات", path: "/dashboard/settings" },
@@ -36,6 +38,9 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
   const pathname = usePathname();
   const { profile, isAdmin, logout } = useAuth();
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => { setMounted(true); }, []);
 
   const menuItems = isAdmin
     ? [...baseMenuItems, { icon: FiUserCheck, label: "لوحة الأدمن", path: "/dashboard/admin" }]
@@ -49,98 +54,71 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
 
   return (
     <>
-      <motion.aside
-        initial={{ x: 280 }}
-        animate={{ x: collapsed ? -280 : 0 }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="fixed top-0 right-0 h-full w-[280px] z-50 md:relative md:translate-x-0"
-        style={{ x: collapsed ? -280 : 0 }}
+      <aside
+        className={`sidebar ${collapsed ? "sidebar--collapsed" : "sidebar--open"}`}
       >
-        <div className="h-full bg-white border-l border-gray-200 flex flex-col">
-          {/* Logo */}
-          <div className="p-6 border-b border-gray-100">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center flex-shrink-0">
-                <FiShield className="text-white text-lg" />
-              </div>
-              <div className="overflow-hidden">
-                <h2 className="font-bold text-sm text-gray-900 truncate">منصة القيادة والتحكم</h2>
-                <p className="text-[10px] text-gray-500 truncate">مركز إدارة الأزمات والطوارئ</p>
-              </div>
-            </div>
+        <div className="sidebar__header">
+          <div className="w-9 h-9 rounded-lg bg-[#8E0E00]/20 border border-[#8E0E00]/30 flex items-center justify-center flex-shrink-0">
+            <FiShield className="text-[#8E0E00] text-sm" />
           </div>
-
-          {/* Nav */}
-          <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
-            {menuItems.map((item, index) => {
-              const isActive = pathname === item.path;
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={item.path}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                >
-                  <Link
-                    href={item.path}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
-                      isActive
-                        ? "bg-gradient-to-l from-cyan-400/10 to-blue-500/10 border border-cyan-400/30 text-cyan-600"
-                        : "text-gray-500 hover:text-gray-900 hover:bg-gray-100 border border-transparent"
-                    }`}
-                    onClick={() => setCollapsed(true)}
-                  >
-                    <Icon className={`text-xl ${isActive ? "text-cyan-600" : ""}`} />
-                    <span className="text-sm font-medium">{item.label}</span>
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeTab"
-                        className="mr-auto w-1.5 h-1.5 rounded-full bg-cyan-500"
-                      />
-                    )}
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </nav>
-
-          {/* User & Logout */}
-          <div className="p-4 border-t border-gray-100">
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-50 mb-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white text-sm font-bold">
-                {profile?.username?.[0] || "U"}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 truncate">{profile?.username || "مستخدم"}</p>
-                <p className="text-xs text-gray-500">
-                  {isAdmin ? (
-                    <span className="text-cyan-600 font-medium">أدمن</span>
-                  ) : (
-                    <span className="text-emerald-600 font-medium">مستخدم</span>
-                  )}
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 transition-all border border-transparent hover:border-red-200"
-            >
-              <FiLogOut className="text-xl" />
-              <span className="text-sm">تسجيل الخروج</span>
-            </button>
+          <div className="overflow-hidden">
+            <h2 className="font-bold text-sm text-white truncate">منصة القيادة والتحكم</h2>
+            <p className="text-[10px] text-gray-400 truncate">مركز إدارة الأزمات والطوارئ</p>
           </div>
         </div>
-      </motion.aside>
 
-      {/* Mobile overlay */}
+        <nav className="sidebar__nav">
+          {menuItems.map((item) => {
+            const isActive = pathname === item.path || (item.path !== "/dashboard" && pathname.startsWith(item.path));
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.path}
+                href={item.path}
+                className={`sidebar__link ${isActive ? "sidebar__link--active" : ""}`}
+                onClick={() => { if (window.innerWidth < 768) setCollapsed(true); }}
+              >
+                <Icon className="sidebar__link-icon" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="sidebar__footer">
+          <div className="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/[0.04] mb-2">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gray-500 to-gray-700 flex items-center justify-center text-white text-sm font-bold">
+              {profile?.username?.[0] || "U"}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-white truncate">{profile?.username || "مستخدم"}</p>
+              <p className="text-xs text-gray-400">
+                {isAdmin ? (
+                  <span className="text-status-success font-medium">أدمن</span>
+                ) : (
+                  "مستخدم"
+                )}
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-gray-400 hover:text-status-danger hover:bg-status-danger/10 transition-all"
+          >
+            <FiLogOut className="text-sm" />
+            <span className="text-sm">تسجيل الخروج</span>
+          </button>
+        </div>
+      </aside>
+
       <AnimatePresence>
-        {!collapsed && (
+        {mounted && !collapsed && typeof window !== "undefined" && window.innerWidth < 768 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 z-40 md:hidden"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-black/60 z-40 md:hidden"
             onClick={() => setCollapsed(true)}
           />
         )}

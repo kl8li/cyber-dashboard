@@ -80,20 +80,28 @@ export default function MunicipalityDetailPage() {
     );
   }
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const STORAGE_BUCKET = process.env.NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET || "report-attachments";
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const url = ev.target?.result as string;
-        const fileType: "image" | "document" = file.type.startsWith("image/") ? "image" : "document";
-        setAttachments((prev) => [
-          ...prev,
-          { id: crypto.randomUUID(), type: fileType, name: file.name, url, size: file.size },
-        ]);
-      };
-      reader.readAsDataURL(file);
-    });
+    for (const file of files) {
+      const filePath = `reports/${Date.now()}_${file.name}`;
+      const { data, error } = await supabase.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, file);
+      if (error || !data) {
+        toast.error(`فشل رفع الملف: ${file.name}`);
+        continue;
+      }
+      const { data: { publicUrl } } = supabase.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(data.path);
+      const fileType: "image" | "document" = file.type.startsWith("image/") ? "image" : "document";
+      setAttachments((prev) => [
+        ...prev,
+        { id: crypto.randomUUID(), type: fileType, name: file.name, url: publicUrl, size: file.size },
+      ]);
+    }
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
